@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Production build & TypeScript incremental cache
+dist/
+*.tsbuildinfo
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Testing & Playwright reports
+coverage/
+playwright-report/
+test-results/
+
+# Logs & OS artifacts
+logs/
+*.log
+.DS_Store
+Thumbs.db
+
+# Documentation & local scripts (Keep Only Root README.md)
+docs/
+scripts/

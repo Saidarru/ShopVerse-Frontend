@@ -1,0 +1,289 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ShopVerse Light Theme */
+    --background: 210 40% 98%;           /* #F8FAFC */
+    --foreground: 221 39% 11%;           /* #111827 */
+
+    --card: 0 0% 100%;                   /* #FFFFFF */
+    --card-foreground: 221 39% 11%;      /* #111827 */
+    --card-elevated: 0 0% 100%;          /* #FFFFFF */
+
+    --popover: 0 0% 100%;                /* #FFFFFF */
+    --popover-foreground: 221 39% 11%;   /* #111827 */
+
+    --primary: 239 84% 67%;              /* #6366F1 Primary Indigo */
+    --primary-foreground: 0 0% 100%;     /* #FFFFFF */
+
+    --secondary: 210 40% 96.1%;          /* #F1F5F9 */
+    --secondary-foreground: 222 47% 11%; /* #0F172A */
+
+    --muted: 210 40% 96.1%;              /* #F1F5F9 */
+    --muted-foreground: 215 16% 47%;     /* #64748B Secondary Text */
+
+    --accent: 210 40% 96.1%;             /* #F1F5F9 */
+    --accent-foreground: 222 47% 11%;    /* #0F172A */
+
+    --destructive: 0 84% 60%;            /* #EF4444 Error */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;               /* #E2E8F0 */
+    --input: 214 32% 91%;                /* #E2E8F0 */
+    --ring: 239 84% 67%;                 /* #6366F1 Focus ring */
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* ShopVerse Dark Theme */
+    --background: 225 49% 9%;            /* #0B1020 */
+    --foreground: 210 40% 98%;           /* #F8FAFC */
+
+    --card: 223 37% 13%;                 /* #151C2E Surface */
+    --card-foreground: 210 40% 98%;      /* #F8FAFC */
+    --card-elevated: 220 35% 17%;        /* #1C263A Elevated Surface */
+
+    --popover: 223 37% 13%;              /* #151C2E */
+    --popover-foreground: 210 40% 98%;   /* #F8FAFC */
+
+    --primary: 239 84% 67%;              /* #6366F1 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 35% 17%;            /* #1C263A */
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 35% 17%;                /* #1C263A */
+    --muted-foreground: 219 22% 71%;     /* #A6B1C5 Secondary Text */
+
+    --accent: 220 35% 17%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;            /* #EF4444 */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 219 28% 22%;               /* #293449 */
+    --input: 219 28% 22%;                /* #293449 */
+    --ring: 239 84% 67%;                 /* #6366F1 */
+  }
+
+  /* Scoped Admin Console Theme (strictly isolated under .admin-theme) */
+  .admin-theme,
+  .dark .admin-theme {
+    --background: 210 40% 98%;           /* #F8FAFC Workspace */
+    --foreground: 222 47% 11%;           /* #0F172A Slate Ink */
+
+    --card: 0 0% 100%;                   /* #FFFFFF Surface */
+    --card-foreground: 222 47% 11%;      /* #0F172A */
+    --card-elevated: 210 40% 99%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 243 75% 59%;              /* #4F46E5 Electric Indigo */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96.1%;          /* #F1F5F9 */
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 214 32% 95%;
+    --muted-foreground: 215 19% 35%;     /* High-contrast Slate Muted */
+
+    --accent: 243 75% 96%;
+    --accent-foreground: 243 75% 45%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 89%;               /* #CBD5E1 / #E2E8F0 hairline */
+    --input: 214 32% 87%;
+    --ring: 243 75% 59%;
+
+    --admin-sidebar-bg: #0f172a;
+    --admin-sidebar-border: #1e293b;
+    --admin-sidebar-fg: #cbd5e1;
+    --admin-sidebar-muted: #94a3b8;
+    --admin-workspace-bg: #f8fafc;
+    --admin-accent-start: #4f46e5;
+    --admin-accent-end: #7c3aed;
+
+    color: hsl(var(--foreground));
+    background-color: var(--admin-workspace-bg);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans transition-colors duration-200;
+  }
+}
+
+/* Typography Utility Classes */
+@layer utilities {
+  .text-display {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight;
+  }
+
+  .text-heading-1 {
+    @apply text-3xl sm:text-4xl font-bold tracking-tight;
+  }
+
+  .text-heading-2 {
+    @apply text-2xl sm:text-3xl font-bold tracking-tight;
+  }
+
+  .text-heading-3 {
+    @apply text-xl sm:text-2xl font-semibold tracking-tight;
+  }
+
+  .text-body-lead {
+    @apply text-lg sm:text-xl text-muted-foreground leading-relaxed;
+  }
+
+  .text-body {
+    @apply text-sm sm:text-base text-foreground/90 leading-relaxed;
+  }
+
+  .text-label {
+    @apply text-xs sm:text-sm font-semibold tracking-wide uppercase;
+  }
+
+  .text-caption {
+    @apply text-xs text-muted-foreground;
+  }
+
+  /* Gradient Utility Classes */
+  .gradient-brand {
+    background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+  }
+
+  .gradient-brand-cyan {
+    background: linear-gradient(135deg, #8B5CF6 0%, #06B6D4 100%);
+  }
+
+  .gradient-brand-full {
+    background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #06B6D4 100%);
+  }
+
+  .gradient-brand-subtle-light {
+    background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.12) 0%, rgba(139, 92, 246, 0.05) 50%, transparent 100%);
+  }
+
+  .gradient-brand-subtle-dark {
+    background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.22) 0%, rgba(6, 182, 212, 0.08) 50%, transparent 100%);
+  }
+
+  .gradient-text-brand {
+    background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #06B6D4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Reusable Rotating RGB / Iridescent Border Treatment (ADR-016) */
+  @keyframes rgb-shimmer {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  .rgb-border-focus {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .rgb-border-focus:focus-visible,
+  .rgb-border-focus:focus {
+    background:
+      linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+      linear-gradient(135deg, #6366F1, #8B5CF6, #06B6D4, #EC4899, #6366F1) border-box !important;
+    border: 1.5px solid transparent !important;
+    background-size: 300% 300%;
+    animation: rgb-shimmer 6s ease infinite;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2), 0 0 10px rgba(99, 102, 241, 0.12);
+  }
+
+  /* Premium Animated RGB Gradient Composer Border (Admin AI Workspace) */
+  .animated-rgb-composer {
+    position: relative;
+    border-radius: 0.85rem;
+    padding: 2px;
+    background: linear-gradient(90deg, #6366F1, #8B5CF6, #06B6D4, #EC4899, #6366F1);
+    background-size: 300% 300%;
+    animation: rgb-shimmer 7s linear infinite;
+    box-shadow: 0 0 12px rgba(99, 102, 241, 0.12);
+    transition: box-shadow 0.2s ease;
+  }
+
+  .animated-rgb-composer:focus-within {
+    box-shadow: 0 0 18px rgba(99, 102, 241, 0.25), 0 0 0 1px rgba(99, 102, 241, 0.3);
+  }
+
+  .animated-rgb-composer-inner {
+    border-radius: calc(0.85rem - 2px);
+    background: hsl(var(--card));
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.625rem;
+  }
+
+  /* Optional hover/focus-within treatment for cards (e.g. ProductCard, OrderCard) */
+  .rgb-border-card {
+    position: relative;
+    transition: all 0.25s ease;
+  }
+
+  .rgb-border-card:hover,
+  .rgb-border-card:focus-within {
+    background:
+      linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+      linear-gradient(135deg, #6366F1, #8B5CF6, #06B6D4, #EC4899, #6366F1) border-box !important;
+    border: 1.5px solid transparent !important;
+    background-size: 300% 300%;
+    animation: rgb-shimmer 8s ease infinite;
+    box-shadow: 0 8px 24px -4px rgba(99, 102, 241, 0.16), 0 0 0 1px rgba(99, 102, 241, 0.15);
+  }
+
+  /* Scoped Admin Shell Utility Classes */
+  .admin-theme .admin-sidebar-surface {
+    background-color: var(--admin-sidebar-bg);
+    border-color: var(--admin-sidebar-border);
+    color: var(--admin-sidebar-fg);
+  }
+
+  .admin-theme .admin-workspace-surface {
+    background-color: var(--admin-workspace-bg);
+  }
+
+  .admin-theme .admin-accent-gradient {
+    background: linear-gradient(135deg, var(--admin-accent-start) 0%, var(--admin-accent-end) 100%);
+  }
+
+  .admin-theme .admin-kpi-card {
+    @apply rounded-2xl border border-border bg-card shadow-sm transition-shadow duration-200 hover:shadow-md;
+  }
+}
+
+/* Accessible reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  .admin-theme *,
+  .admin-theme ::before,
+  .admin-theme ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
